@@ -1,0 +1,25 @@
+<div class="dashboard-container">
+  <app-hero-header></app-hero-header>
+  
+  <div class="dashboard-content">
+    <app-search-panel (search)="onSearch($event)"></app-search-panel>
+
+    <div class="state-container" *ngIf="loading || error || (!stats && !loading && !error)">
+      <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+      <app-empty-state *ngIf="error" title="Data not found" description="We couldn't find stats for the provided code."></app-empty-state>
+      <app-empty-state *ngIf="!stats && !loading && !error" title="Enter a link" description="Search for a shortened URL or code to view its analytics."></app-empty-state>
+    </div>
+
+    <div class="stats-content" *ngIf="stats && !loading && !error">
+      <div class="top-row">
+        <app-stats-overview-card [stats]="stats"></app-stats-overview-card>
+        <app-metrics-grid [stats]="stats"></app-metrics-grid>
+      </div>
+
+      <div class="bottom-row">
+        <app-activity-timeline [visits]="stats.recentVisits"></app-activity-timeline>
+        <app-visits-chart [stats]="stats"></app-visits-chart>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="overview-card" *ngIf="stats">
+  <div class="card-header">
+    <h2>Link Overview</h2>
+    <div class="status-badge">Active</div>
+  </div>
+  
+  <div class="card-content">
+    <div class="main-stat">
+      <span class="label">Total Visits</span>
+      <span class="value">{{ stats.totalVisits | number }}</span>
+    </div>
+    
+    <div class="details">
+      <div class="detail-item">
+        <span class="detail-label">Short Code</span>
+        <span class="detail-value">{{ stats.code }}</span>
+      </div>
+      <div class="detail-item" *ngIf="stats.recentVisits?.length">
+        <span class="detail-label">Last Visit</span>
+        <span class="detail-value">{{ stats.recentVisits[0] | date:'shortTime' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

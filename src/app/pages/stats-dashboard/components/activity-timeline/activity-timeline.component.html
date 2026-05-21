@@ -1,0 +1,19 @@
+<div class="activity-timeline">
+  <h2>Recent Activity</h2>
+  
+  <div class="timeline-container" *ngIf="visits && visits.length > 0; else noActivity">
+    <div class="timeline-item" *ngFor="let visit of visits">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="activity-type">Visit</span>
+        <span class="activity-time">{{ visit | date:'mediumTime' }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #noActivity>
+    <div class="empty-timeline">
+      <p>No recent activity to show.</p>
+    </div>
+  </ng-template>
+</div>

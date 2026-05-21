@@ -1,0 +1,22 @@
+<div class="chart-card">
+  <h2>Visits Overview</h2>
+  
+  <div class="simple-chart" *ngIf="stats">
+    <div class="chart-bars">
+      <div class="bar-container">
+        <div class="bar" [style.height.%]="getBarHeight(stats.todayVisits)"></div>
+        <span class="bar-label">Today</span>
+      </div>
+      
+      <div class="bar-container">
+        <div class="bar" [style.height.%]="getBarHeight(stats.weekVisits)"></div>
+        <span class="bar-label">Week</span>
+      </div>
+      
+      <div class="bar-container">
+        <div class="bar" [style.height.%]="getBarHeight(stats.monthVisits)"></div>
+        <span class="bar-label">Month</span>
+      </div>
+    </div>
+  </div>
+</div>

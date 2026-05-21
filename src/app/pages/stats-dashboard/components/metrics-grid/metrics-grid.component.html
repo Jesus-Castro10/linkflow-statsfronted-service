@@ -1,0 +1,5 @@
+<div class="metrics-grid" *ngIf="stats">
+  <app-metric-card label="Today" [value]="stats.todayVisits | number"></app-metric-card>
+  <app-metric-card label="This Week" [value]="stats.weekVisits | number"></app-metric-card>
+  <app-metric-card label="This Month" [value]="stats.monthVisits | number"></app-metric-card>
+</div>
