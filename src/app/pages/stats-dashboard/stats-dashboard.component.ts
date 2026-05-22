@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { StatsResponse } from '../../models/stats.model';
 import { StatsService } from '../../services/stats.service';
 
@@ -13,24 +13,28 @@ export class StatsDashboardComponent {
   loading: boolean = false;
   error: boolean = false;
 
-  constructor(private statsService: StatsService) {}
+  constructor(private statsService: StatsService, private cdr: ChangeDetectorRef) { }
 
   onSearch(code: string) {
     if (!code) return;
 
-    // this.loading = true;
+    this.loading = true;
     this.error = false;
     this.stats = null;
+    this.cdr.detectChanges();
 
     this.statsService.getStats(code).subscribe({
-      next: (data) => {
-        this.stats = data;
+      next: (data: StatsResponse) => {
         console.log('Stats data:', data);
+        this.stats = data;
         this.loading = false;
+        this.cdr.detectChanges();
       },
-      error: () => {
+      error: (err) => {
+        console.error('Error fetching stats:', err);
         this.error = true;
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
